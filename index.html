@@ -1,0 +1,615 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Explore AI Tech</title>
+  
+<style>
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #080812;
+  color: white;
+  text-align: center;
+}
+header {
+  padding: 22px;
+  background: #111c35;
+  font-size: 23px;
+  font-weight: bold;
+  color: #55c9ff;
+}
+main {
+  padding: 35px 18px;
+}
+h1 {
+  font-size: 34px;
+}
+p {
+  color: #b8c6dc;
+}
+.card {
+  background: #15152b;
+border: 1px solid #713cff;
+box-shadow: 0 0 12px #713cff44;
+  margin: 15px auto;
+  padding: 22px;
+  max-width: 350px;
+  border-radius: 15px;
+}
+button {
+  background: linear-gradient(90deg, #713cff, #b026ff);
+  color: white;
+  border: 0;
+  padding: 13px 25px;
+  border-radius: 10px;
+  font-size: 16px;
+}
+</style>
+</head>
+  <style>
+body {
+  background: #080812;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+.card {
+  background: #15152b;
+  border: 1px solid #713cff;
+  border-radius: 15px;
+  padding: 15px;
+  margin: 15px;
+}
+
+@media (max-width: 600px) {
+  .card {
+    width: 90%;
+    margin: 10px auto;
+    box-sizing: border-box;
+  }
+}
+    .light-mode {
+  background: #f2f2ff;
+  color: #17172b;
+}
+
+.light-mode .card {
+  background: white;
+  color: #17172b;
+  border: 1px solid #713cff;
+}
+
+.light-mode header {
+  background: #e5dcff;
+  color: #17172b;
+}
+    #loader {
+      animation: loaderHide 1s ease 3s forwards;
+  position: fixed;
+  inset: 0;
+  background: #080812;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  text-align: center;
+    }
+    @keyframes loaderHide {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+    }
+  </style>
+}
+<body>
+  <div id="loader">
+  <h2>🚀 Explore AI Tech</h2>
+  <p>Loading Your AI Workspace...</p>
+  </div>
+  <button onclick="toggleTheme()">🌙 / ☀️ Change Theme</button>
+  <header>
+    <nav style="padding:15px;background:#15152b;">
+  <a href="#home" style="color:white;margin:10px;">Home</a>
+  <a href="#tools" style="color:white;margin:10px;">AI Tools</a>
+  <a href="#about" style="color:white;margin:10px;">About</a>
+    </nav>
+  <h1 style="color:#a970ff;">
+    🚀 Explore AI Tech
+  </h1>
+  <p>One Platform. Many AI Tools.</p>
+  </header>
+<header>🚀 EXPLORE AI TECH</header>
+
+<main id="home">
+  <section style="
+background:#15152b;
+padding:20px;
+margin:15px;
+border:1px solid #713cff;
+border-radius:15px;
+color:white;
+text-align:center;
+">
+<h2>🚀 Explore AI Dashboard</h2>
+<p>Welcome to Your AI Workspace</p>
+<p>✨ Create | Learn | Innovate</p>
+  </section>
+  <div class="card">
+  <h3>🤖 AI Tools</h3>
+  <h2>9+</h2>
+  <p>Tools Available</p>
+</div>
+
+<div class="card">
+  <h3>⚡ Platform</h3>
+  <h2>24/7</h2>
+  <p>Always Learning</p>
+</div>
+
+<div class="card">
+  <h3>🌍 Mission</h3>
+  <h2>∞</h2>
+  <p>Explore Innovation</p>
+</div>
+  <div class="card">
+  <h2>⚡ Quick Access</h2>
+  <button onclick="location.href='#tools'">🤖 Open AI Tools</button>
+  <button onclick="location.href='#about'">ℹ️ About Us</button>
+  </div>
+  <div class="card">
+  <h2>👋 Welcome to Explore AI Tech!</h2>
+  <p>Your journey into Artificial Intelligence starts here.</p>
+  <p>Learn • Create • Innovate</p>
+  </div>
+  <div class="card">
+  <h2>📊 Platform Status</h2>
+  <p>🟢 Website: Active</p>
+  <p>🤖 AI Integration: Coming Soon</p>
+  <p>✨ Version: 1.0</p>
+  </div>
+<h1>Welcome to Explore AI</h1>
+<p>Your Future, Powered by Artificial Intelligence.</p>
+
+<div class="card" id="tools">
+  <h2>🤖 Explore AI Chat</h2>
+  <p>Ask anything and learn something new.</p>
+<div>
+  <textarea id="chatQuestion"
+  placeholder="अपना सवाल लिखें..."
+  style="width:100%;padding:12px;"></textarea>
+
+  <button onclick="sendChat()">Send Message</button>
+
+  <div id="chatResult"></div>
+</div>
+</>
+
+<div class="card">
+<h2>🎨 AI Image</h2>
+<p>Create amazing AI images.</p>
+<button onclick="alert('AI Im9age Coming Soon!')">
+Create Image
+</button>
+</div>
+
+<div class="card">
+<h2>🎬 AI Video</h2>
+<p>Explore AI video creation.</p>
+<button onclick="alert('AI Video Coming Soon!')">
+Create Video
+</button>
+</div>
+
+<div class="card">
+  <h2>📚 AI Study</h2>
+  <p>Smart learning with AI.</p>
+  <button onclick="alert('AI Study Coming Soon')">
+    <textarea id="studyTopic"
+placeholder="कौन-सा Topic पढ़ना है?"
+style="width:100%;padding:12px;"></textarea>
+
+<button onclick="startStudy()">📚 Start Learning</button>
+
+<div id="studyResult"></div>
+    Start Learning
+  </button>
+</div>
+
+<div class="card">
+  <h2>💻 AI Coding</h2>
+  <p>Learn and create code with AI.</p>
+  <button onclick="alert('AI Coding Coming Soon')">
+    <textarea id="codingQuestion"
+placeholder="अपना Coding सवाल लिखें..."
+style="width:100%;padding:12px;"></textarea>
+
+<button onclick="codingHelp()">💻 Get Coding Help</button>
+
+<div id="codingResult"></div>
+    Start Coding
+  </button>
+</div>
+
+<div class="card">
+  <h2>🌐 AI Translator</h2>
+  <p>Translate languages with AI.</p>
+  <button onclick="alert('AI Translator Coming Soon')">
+    <textarea id="translateText"
+placeholder="यहाँ Text लिखें..."
+style="width:100%;padding:12px;"></textarea>
+
+<select id="translateLanguage">
+  <option value="hi">Hindi</option>
+  <option value="en">English</option>
+</select>
+
+<button onclick="translateText()">🌐 Translate</button>
+
+<div id="translateResult"></div>
+    Translate
+  </button>
+</div>
+
+<div class="card" id="ai-chat">
+  <h2>🤖 Explore AI Chat</h2>
+  
+<select id="chatLanguage">
+  <option value="hi">हिंदी (Hindi)</option>
+  <option value="en">English</option>
+</select>
+
+  <p>Ask anything to your AI Assistant.</p>
+
+  <textarea
+    id="userMessage"
+    placeholder="Type your question here..."
+    style="width:100%; padding:15px; border-radius:10px;"
+  ></textarea>
+
+  <button onclick="sendMessage()">
+    Send Message
+  </button>
+
+<button onclick="newChat()">
+  ➕ New Chat
+</button>
+
+<button onclick="clearHistory()">
+  🗑️ Clear History
+</button>
+
+<div id="chatHistory"></div>
+accesskey
+  <div id="chatReply">
+    Your AI response will appear here.
+  </div>
+</div>
+
+<div class="card">
+  <h2>✍️ AI Writer</h2>
+  <p>Write articles and stories.</p>
+  <button onclick="alert('AI Writer Demo')">
+    Start Writing
+  </button>
+</div>
+
+<div class="card">
+  <h2>🧮 AI Maths</h2>
+  <p>Learn mathematics step by step.</p>
+  <button onclick="alert('AI Maths Demo')">
+    Solve Maths
+  </button>
+</div>
+
+<div class="card">
+  <h2>💡 AI Idea Generator</h2>
+  <p>Discover new creative ideas.</p>
+  <button onclick="alert('AI Ideas Demo')">
+    Generate Ideas
+  </button>
+</div>
+
+<div class="card">
+  <h2>✍️ AI Writer</h2>
+  <p>Write articles and stories.</p>
+  <button onclick="alert('AI Writer Demo')">
+    
+<textarea id="writerTopic"
+  placeholder="अपना Topic लिखें..."
+  style="width:100%;padding:12px;">
+</textarea>
+
+<select id="writerLanguage">
+  <option value="hi">हिंदी</option>
+  <option value="en">English</option>
+</select>
+
+<button onclick="generateWriting()">
+  ✍️ Generate Writing
+</button>
+
+<div id="writerResult"></div>
+
+    Start Writing
+  </button>
+</div>
+
+<div class="card">
+  <h2>🧮 AI Maths</h2>
+  <p>Learn mathematics step by step.</p>
+  <button onclick="alert('AI Maths Demo')">
+    <textarea id="mathQuestion"
+placeholder="अपना Maths सवाल लिखें..."
+style="width:100%;padding:12px;"></textarea>
+
+<button onclick="solveMath()">🧮 Solve Question</button>
+
+<div id="mathResult"></div>
+    Solve Maths
+  </button>
+</div>
+
+<div class="card">
+  <h2>💡 AI Idea Generator</h2>
+  <p>Discover new creative ideas.</p>
+  <button onclick="alert('AI Ideas Demo')">
+    <textarea id="ideaTopic"
+placeholder="किस विषय पर Idea चाहिए?"
+style="width:100%;padding:12px;"></textarea>
+
+<button onclick="generateIdea()">💡 Generate Idea</button>
+
+<div id="ideaResult"></div>
+    Generate Ideas
+  </button>
+</div>
+<div class="card" id="about">
+  <h2>About Explore AI Tech</h2>
+  <p>One Platform. Many AI Tools.</p>
+  <p>Our mission is to make AI tools easy for everyone.</p>
+</div>
+</main>
+</body>
+  
+<script>
+let chatMessages = JSON.parse(
+  localStorage.getItem("exploreAIHistory") || "[]"
+);
+
+function showHistory() {
+  const history = document.getElementById("chatHistory");
+  history.innerHTML = "";
+
+  chatMessages.forEach(function(message) {
+    const item = document.createElement("p");
+    item.textContent = "👤 You: " + message;
+    history.appendChild(item);
+  });
+}
+async function sendMessage() {
+  const input = document.getElementById("userMessage");
+  const reply = document.getElementById("chatReply");
+  const message = input.value.trim();
+
+  if (!message) {
+    reply.innerText = "पहले सवाल लिखें!";
+    return;
+  }
+
+  reply.innerText = "AI सोच रहा है...";
+
+  try {
+    const response = await fetch("/.netlify/functions/chat", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ message: message })
+    });
+
+    if (!response.ok) {
+      throw new Error("Server error: " + response.status);
+    }
+
+    const data = await response.json();
+
+    reply.innerText =
+      data.reply ||
+      data.response ||
+      data.message ||
+      data.output ||
+      "AI का जवाब नहीं मिला।";
+
+    input.value = "";
+
+  } catch (error) {
+    reply.innerText =
+      "AI अभी उपलब्ध नहीं है। कृपया बाद में प्रयास करें।";
+  }
+  }
+function newChat() {
+  document.getElementById("userMessage").value = "";
+  document.getElementById("chatReply").innerText =
+    "New chat started!";
+}
+
+function clearHistory() {
+  chatMessages = [];
+  localStorage.removeItem("exploreAIHistory");
+  showHistory();
+  document.getElementById("chatReply").innerText =
+    "History cleared!";
+}
+
+showHistory();
+  
+function getLanguageReply(message) {
+  const language = document.getElementById("chatLanguage").value;
+
+  if (language === "hi") {
+    return "आपने पूछा: " + message +
+      "\nनमस्ते! मैं Explorec AI Tech का हिंदी Demo Assistant हूँ।";
+  }
+
+  return "You asked: " + message +
+    "\nHello! I am Explore AI Tech English Demo Assistant.";
+}
+
+function generateWriting() {
+  const topic = document.getElementById("writerTopic").value.trim();
+  const language = document.getElementById("writerLanguage").value;
+  const result = document.getElementById("writerResult");
+
+  if (!topic) {
+    result.innerText = "पहले अपना Topic लिखें!";
+    return;
+  }
+
+  if (language === "hi") {
+    result.innerText =
+      "विषय: " + topic +
+      "\n\n" + topic +
+      " हमारे जीवन का एक महत्वपूर्ण विषय है। " +
+      "इसके बारे में हमें अधिक जानकारी प्राप्त करनी चाहिए। " +
+      "यह विषय हमारे लिए सीखने और समझने का अवसर देता है।";
+  } else {
+    result.innerText =
+      "Topic: " + topic +
+      "\n\n" + topic +
+      " is an interesting topic. Learning about it helps us " +
+      "gain knowledge and understand it better.";
+  }
+}
+function solveMath() {
+  const question = document.getElementById("mathQuestion").value.trim();
+  const result = document.getElementById("mathResult");
+
+  if (!question) {
+    result.innerText = "पहले Maths का सवाल लिखें!";
+    return;
+  }
+
+  result.innerText = "आपका सवाल: " + question +
+    "\n\nयह Maths Solver अभी Demo Mode में है। असली समाधान के लिए AI जोड़ना बाकी है।";
+  }
+  function generateIdea() {
+  const topic = document.getElementById("ideaTopic").value.trim();
+  const result = document.getElementById("ideaResult");
+
+  if (!topic) {
+    result.innerText = "पहले विषय लिखें!";
+    return;
+  }
+
+  result.innerText =
+    "आपका विषय: " + topic +
+    "\n\nIdea 1: " + topic + " पर एक नई वेबसाइट बनाएँ।" +
+    "\nIdea 2: " + topic + " से जुड़ा एक उपयोगी ऐप बनाएँ।" +
+    "\nIdea 3: " + topic + " पर एक YouTube वीडियो बनाएँ।";
+}
+  function translateText() {
+  const text = document.getElementById("translateText").value.trim();
+  const language = document.getElementById("translateLanguage").value;
+  const result = document.getElementById("translateResult");
+
+  if (!text) {
+    result.innerText = "पहले Text लिखें!";
+    return;
+  }
+
+  if (language === "hi") {
+    result.innerText = "Hindi Translation Demo: " + text;
+  } else {
+    result.innerText = "English Translation Demo: " + text;
+  }
+    }
+  function startStudy() {
+  const topic = document.getElementById("studyTopic").value.trim();
+  const result = document.getElementById("studyResult");
+
+  if (!topic) {
+    result.innerText = "पहले Topic लिखें!";
+    return;
+  }
+
+  result.innerText =
+    "📚 Topic: " + topic +
+    "\n\nआज हम " + topic + " पढ़ेंगे।" +
+    "\n\n1. इस विषय की परिभाषा समझें।" +
+    "\n2. इसके मुख्य बिंदु पढ़ें।" +
+    "\n3. उदाहरणों से अभ्यास करें।" +
+    "\n\nयह Study Demo है।";
+  }
+  function codingHelp() {
+  const question = document.getElementById("codingQuestion").value.trim();
+  const result = document.getElementById("codingResult");
+
+  if (!question) {
+    result.innerText = "पहले Coding सवाल लिखें!";
+    return;
+  }
+
+  result.innerText =
+    "आपका सवाल: " + question +
+    "\n\n💻 Coding Help Demo" +
+    "\n\nHTML वेबसाइट का ढाँचा बनाता है।" +
+    "\nCSS वेबसाइट को सुंदर बनाता है।" +
+    "\nJavaScript वेबसाइट में काम करवाता है।" +
+    "\n\nअसली AI Coding अभी जोड़ना बाकी है।";
+    }
+  document.getElementById("toolSearch").addEventListener("input", function() {
+  const search = this.value.toLowerCase();
+
+  document.querySelectorAll(".card").forEach(function(card) {
+    card.style.display =
+      card.innerText.toLowerCase().includes(search) ? "" : "none";
+  });
+});
+  function sendChat() {
+  const question = document.getElementById("chatQuestion").value.trim();
+  const result = document.getElementById("chatResult");
+
+  if (!question) {
+    result.innerText = "पहले अपना सवाल लिखें!";
+    return;
+  }
+
+  result.innerText =
+    "आपका सवाल: " + question +
+    "\n\n🤖 Explore AI Chat Demo" +
+    "\n\nअभी असली AI कनेक्ट नहीं है।";
+  }
+  function toggleTheme() {
+  document.body.classList.toggle("light-mode");
+    }
+  function hideLoader() {
+  const loader = document.getElementById("loader");
+  if (loader) {
+    loader.style.display = "none";
+  }
+}
+
+if (document.readyState === "complete") {
+  hideLoader();
+} else {
+  window.addEventListener("load", hideLoader);
+  }
+</script>
+  <footer style="text-align:center; padding:20px; color:#c5b5ff;">
+  © 2026 Explore AI Tech | All Rights Reserved
+  </footer>
+  <section style="text-align:center; padding:20px; color:white;">
+  <h2>Contact Us</h2>
+  <p>Contact: Coming Soon</p>
+  </section>
+</body>
+</html>
