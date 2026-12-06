@@ -574,20 +574,41 @@ function solveMath() {
       card.innerText.toLowerCase().includes(search) ? "" : "none";
   });
 });
-  function sendChat() {
-  const question = document.getElementById("chatQuestion").value.trim();
+  
+async function sendChat() {
+  const input = document.getElementById("chatQuestion");
   const result = document.getElementById("chatResult");
+  const message = input.value.trim();
 
-  if (!question) {
+  if (!message) {
     result.innerText = "पहले अपना सवाल लिखें!";
     return;
   }
 
-  result.innerText =
-    "आपका सवाल: " + question +
-    "\n\n🤖 Explore AI Chat Demo" +
-    "\n\nअभी असली AI कनेक्ट नहीं है।";
+  result.innerText = "जवाब आ रहा है...";
+
+  try {
+    const response = await fetch("/.netlify/functions/chat", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ message: message })
+    });
+
+    if (!response.ok) {
+      throw new Error("Server error");
+    }
+
+    const data = await response.json();
+    result.innerText = data.reply || "जवाब नहीं मिला।";
+    input.value = "";
+
+  } catch (error) {
+    result.innerText = "Backend अभी उपलब्ध नहीं है।";
   }
+}
+  
   function toggleTheme() {
   document.body.classList.toggle("light-mode");
     }
