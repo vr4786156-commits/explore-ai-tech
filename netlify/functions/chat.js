@@ -14,7 +14,7 @@ export default async (request) => {
       );
     }
 
-    const apiKey = Netlify.env.get("TRYFLAMA_API_KEY");
+    const apiKey = process.env.TRYFLAMA_API_KEY;
 
     if (!apiKey) {
       return Response.json(
