@@ -1,6 +1,9 @@
+
 export default async (request) => {
   if (request.method !== "POST") {
-    return new Response("POST required", { status: 405 });
+    return new Response("POST required", {
+      status: 405
+    });
   }
 
   try {
@@ -8,19 +11,17 @@ export default async (request) => {
     const message = data.message?.trim();
 
     if (!message) {
-      return Response.json(
-        { reply: "पहले अपना सवाल लिखें!" },
-        { status: 400 }
-      );
+      return Response.json({
+        reply: "पहले अपना सवाल लिखें!"
+      }, { status: 400 });
     }
 
     const apiKey = process.env.TRYFLAMA_API_KEY;
 
     if (!apiKey) {
-      return Response.json(
-        { reply: "API Key नहीं मिली। Netlify Settings जाँचें।" },
-        { status: 500 }
-      );
+      return Response.json({
+        reply: "Netlify में API Key नहीं मिली।"
+      }, { status: 500 });
     }
 
     const aiResponse = await fetch(
@@ -32,11 +33,11 @@ export default async (request) => {
           "Content-Type": "application/json"
         },
         body: JSON.stringify({
-          model: "gemini-4-neon",
+          model: "qwen3.8-27b",
           messages: [
             {
               role: "system",
-              content: "You are Explore AI Tech, a helpful, safe and friendly AI assistant. Reply in the language the user uses. Explain things clearly and simply."
+              content: "You are Explore AI Tech. Reply clearly in the user's language."
             },
             {
               role: "user",
@@ -49,26 +50,34 @@ export default async (request) => {
       }
     );
 
-    const result = await aiResponse.json();
+    const text = await aiResponse.text();
+    let result;
 
-    if (!aiResponse.ok) {
-      return Response.json(
-        { reply: "AI सेवा में समस्या है। HTTP " + aiResponse.status },
-        { status: 502 }
-      );
+    try {
+      result = JSON.parse(text);
+    } catch {
+      return Response.json({
+        reply: "TryFlama HTTP " + aiResponse.status +
+          ": " + text.slice(0, 250)
+      }, { status: 502 });
     }
 
-    const reply = result.choices?.[0]?.message?.content;
+    if (!aiResponse.ok) {
+      return Response.json({
+        reply: "TryFlama HTTP " + aiResponse.status +
+          ": " + (result.error?.message || result.message || "API Error")
+      }, { status: 502 });
+    }
 
     return Response.json({
-      reply: reply || "AI से जवाब नहीं मिला।"
+      reply: result.choices?.[0]?.message?.content ||
+        "AI से जवाब नहीं मिला।"
     });
 
   } catch (error) {
-    return Response.json(
-      { reply: "Server में समस्या हुई। दोबारा कोशिश करें।" },
-      { status: 500 }
-    );
+    return Response.json({
+      reply: "Server Error: " + error.message
+    }, { status: 500 });
   }
 };
-            
+      
