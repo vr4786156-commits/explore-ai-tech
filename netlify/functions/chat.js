@@ -33,7 +33,7 @@ export default async (request) => {
           "Content-Type": "application/json"
         },
         body: JSON.stringify({
-          model: "qwen3.8-max",
+          model: "deepseek-v4.1-flash-1017",
           messages: [
             {
               role: "system",
