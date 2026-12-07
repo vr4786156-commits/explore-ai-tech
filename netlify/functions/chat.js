@@ -33,7 +33,7 @@ export default async (request) => {
           "Content-Type": "application/json"
         },
         body: JSON.stringify({
-          model: "qwen3.8-27b",
+          model: "qwen3.8-max",
           messages: [
             {
               role: "system",
@@ -80,4 +80,3 @@ export default async (request) => {
     }, { status: 500 });
   }
 };
-      
