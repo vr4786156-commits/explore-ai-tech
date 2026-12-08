@@ -135,8 +135,10 @@ footer {
   <button onclick="newChat()">New Chat</button>
 
   <div id="chatResult" class="result">
-    आपका AI जवाब यहाँ दिखाई देगा।
-  </div>
+  आपका AI जवाब यहाँ दिखाई देगा।
+</div>
+
+<div id="chatHistory" class="result"></div>
 </div>
 
 <div class="card">
@@ -216,6 +218,29 @@ footer {
 <script>
 
  
+
+let chatHistory = JSON.parse(
+  localStorage.getItem("exploreAIHistory") || "[]"
+);
+
+function showHistory() {
+  const history = document.getElementById("chatHistory");
+  if (!history) return;
+
+  history.innerHTML = "";
+
+  chatHistory.forEach((item) => {
+    const userMessage = document.createElement("p");
+    userMessage.textContent = "You: " + item.user;
+
+    const aiMessage = document.createElement("p");
+    aiMessage.textContent = "Explore AI Tech: " + item.ai;
+
+    history.appendChild(userMessage);
+    history.appendChild(aiMessage);
+  });
+}
+
 async function sendChat() {
   const input = document.getElementById("chatQuestion");
   const result = document.getElementById("chatResult");
@@ -234,7 +259,7 @@ async function sendChat() {
       headers: {
         "Content-Type": "application/json"
       },
-      body: JSON.stringify({ message: message })
+      body: JSON.stringify({ message })
     });
 
     const text = await response.text();
@@ -243,26 +268,41 @@ async function sendChat() {
     try {
       data = JSON.parse(text);
     } catch {
-      throw new Error(
-        "HTTP " + response.status + " | " + text.slice(0, 150)
-      );
+      throw new Error("HTTP " + response.status + " | " + text.slice(0, 150));
     }
 
     if (!response.ok) {
       throw new Error(data.reply || "HTTP " + response.status);
     }
 
-    result.innerText = data.reply || "AI का जवाब नहीं मिला।";
+    const answer = data.reply || "AI का जवाब नहीं मिला।";
+
+    result.innerText = answer;
+
+    chatHistory.push({
+      user: message,
+      ai: answer
+    });
+
+    localStorage.setItem(
+      "exploreAIHistory",
+      JSON.stringify(chatHistory)
+    );
+
+    showHistory();
     input.value = "";
 
   } catch (error) {
     result.innerText = "समस्या: " + error.message;
   }
 }
+
 function newChat() {
   document.getElementById("chatQuestion").value = "";
   document.getElementById("chatResult").innerText = "New chat started!";
-  }
+}
+
+
 
 function startStudy() {
   const topic = document.getElementById("studyTopic").value.trim();
@@ -329,4 +369,4 @@ function comingSoon() {
   
 </body>
   </html>
-  
+                            
